@@ -1,0 +1,319 @@
+{
+	"info": {
+		"_postman_id": "2235a81c-87aa-4757-9fa4-9be479a34435",
+		"name": "Stocky Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "36483228"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success-Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"health"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 11 Nov 2025 13:49:28 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "38"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"database\": \"connected\",\n    \"status\": \"OK\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Create Reward",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"request_id\": \"367f83a5-c8d7-4014-b1b0-cfdb471e214d\",\r\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\",\r\n  \"symbol\": \"RELIANCE\",\r\n  \"shares\": 12.345,\r\n  \"source\": \"onboarding\",\r\n  \"note\": \"Signup bonus\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/reward",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"reward"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"request_id\": \"367f83a5-c8d7-4014-b1b0-cfdb471e214d\",\r\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\",\r\n  \"symbol\": \"RELIANCE\",\r\n  \"shares\": 12.345,\r\n  \"source\": \"onboarding\",\r\n  \"note\": \"Signup bonus\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/reward",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"reward"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 11 Nov 2025 13:59:34 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "41"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Reward created successfully\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Today's Stocks",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/today-stocks/550e8400-e29b-41d4-a716-446655440000",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"today-stocks",
+						"550e8400-e29b-41d4-a716-446655440000"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/today-stocks/550e8400-e29b-41d4-a716-446655440000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"today-stocks",
+								"550e8400-e29b-41d4-a716-446655440000"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 11 Nov 2025 14:01:45 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "1028"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"rewards\": [\n        {\n            \"id\": \"8169047b-1d4c-445f-9407-07e8fc7e5986\",\n            \"request_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n            \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n            \"symbol\": \"RELIANCE\",\n            \"shares\": 12.345,\n            \"timestamp\": \"2025-11-11T18:29:57.572935+05:30\",\n            \"source\": \"onboarding\",\n            \"note\": \"Signup bonus\",\n            \"created_at\": \"2025-11-11T18:29:57.574653+05:30\"\n        },\n        {\n            \"id\": \"e181c552-b19a-41c7-8609-9e69c71968d5\",\n            \"request_id\": \"75900aa8-83ee-4ee2-824f-91f00d09ba56\",\n            \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n            \"symbol\": \"RELIANCE\",\n            \"shares\": 12.345,\n            \"timestamp\": \"2025-11-11T19:02:21.558186+05:30\",\n            \"source\": \"onboarding\",\n            \"note\": \"Signup bonus\",\n            \"created_at\": \"2025-11-11T19:02:21.559798+05:30\"\n        },\n        {\n            \"id\": \"da6bd164-134e-42f3-a651-fd523a3dd7e9\",\n            \"request_id\": \"367f83a5-c8d7-4014-b1b0-cfdb471e214d\",\n            \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n            \"symbol\": \"RELIANCE\",\n            \"shares\": 12.345,\n            \"timestamp\": \"2025-11-11T19:29:34.455791+05:30\",\n            \"source\": \"onboarding\",\n            \"note\": \"Signup bonus\",\n            \"created_at\": \"2025-11-11T19:29:34.456117+05:30\"\n        }\n    ],\n    \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Historical INR",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/historical-inr/550e8400-e29b-41d4-a716-446655440000",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"historical-inr",
+						"550e8400-e29b-41d4-a716-446655440000"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/historical-inr/550e8400-e29b-41d4-a716-446655440000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"historical-inr",
+								"550e8400-e29b-41d4-a716-446655440000"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 11 Nov 2025 14:03:18 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "117"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"historical\": [\n        {\n            \"date\": \"2025-11-11T00:00:00Z\",\n            \"total_inr\": 92587.5\n        }\n    ],\n    \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\"\n}"
+				}
+			]
+		},
+		{
+			"name": "User Stats",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/stats/550e8400-e29b-41d4-a716-446655440000",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"stats",
+						"550e8400-e29b-41d4-a716-446655440000"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/stats/550e8400-e29b-41d4-a716-446655440000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"stats",
+								"550e8400-e29b-41d4-a716-446655440000"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 11 Nov 2025 14:04:23 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "124"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"stats\": [\n        {\n            \"symbol\": \"RELIANCE\",\n            \"total_inr\": 92587.5,\n            \"total_shares\": 37.035\n        }\n    ],\n    \"user_id\": \"550e8400-e29b-41d4-a716-446655440000\"\n}"
+				}
+			]
+		}
+	]
+}
